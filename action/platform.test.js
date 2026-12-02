@@ -89,6 +89,8 @@ test("audit mode off Linux warns and carries on", () => {
 
 test("the apt preset covers the arm64 mirror", () => {
   const { hosts } = expandPresets("apt");
-  assert.ok(hosts.includes("ports.ubuntu.com"), "arm64 Ubuntu (Graviton, ubuntu-24.04-arm) installs from ports.ubuntu.com");
-  assert.ok(hosts.includes("archive.ubuntu.com"));
+  // Exact entries in the host list (an equality check, not a substring test).
+  const exactly = (h) => hosts.filter((x) => x === h).length === 1;
+  assert.ok(exactly("ports.ubuntu.com"), "arm64 Ubuntu (Graviton, ubuntu-24.04-arm) installs from ports.ubuntu.com");
+  assert.ok(exactly("archive.ubuntu.com"));
 });
